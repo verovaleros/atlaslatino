@@ -46,6 +46,16 @@ const url = z
     message: "must be an http:// or https:// URL",
   });
 
+// The event's own page on InfoSecMap (https://infosecmap.com), found by
+// hand. The pattern only checks the address format: their terms forbid
+// automated access, so nothing here may fetch the page to confirm it
+// exists or matches. Omit the field when the event has no page there.
+const infosecmapEventUrl = z
+  .string()
+  .regex(/^https:\/\/infosecmap\.com\/event\/[a-z0-9]+(-[a-z0-9]+)*\/?$/, {
+    message: "must be an InfoSecMap event page, e.g. \"https://infosecmap.com/event/event-name/\"",
+  });
+
 const linksSchema = z
   .object({
     website: url.optional(),
@@ -102,6 +112,7 @@ export const eventSchema = z
     startDate: isoDate,
     endDate: isoDate.optional(),
     url: url.optional(),
+    infosecmapUrl: infosecmapEventUrl.optional(),
   })
   .strict()
   .transform((event) => ({ ...event, endDate: event.endDate ?? event.startDate }))
