@@ -21,8 +21,11 @@ eleventyComputed:
   </div>
   <div>
     <h1>{{ eventItem.data.name }}</h1>
-    {% if eventItem.data.url %}
-      <p class="person-links"><a href="{{ eventItem.data.url }}" target="_blank" rel="noopener">Event website</a></p>
+    {% if eventItem.data.url or eventItem.data.infosecmapUrl %}
+      <p class="person-links">
+        {% if eventItem.data.url %}<a href="{{ eventItem.data.url }}" target="_blank" rel="noopener">Event website</a>{% endif %}
+        {% if eventItem.data.infosecmapUrl %}<a href="{{ eventItem.data.infosecmapUrl }}" target="_blank" rel="noopener">InfoSecMap</a>{% endif %}
+      </p>
     {% endif %}
   </div>
 </div>
