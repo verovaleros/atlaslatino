@@ -59,3 +59,132 @@ permalink: "/stats/"
     {% endfor %}
   </ul>
 {% endif %}
+
+{% if stats.versionChart %}
+  <div class="section-bar section-bar--spaced">
+    <div class="rail-label">Timeline</div>
+    <h2 class="section-title">AtlasLatino over time</h2>
+  </div>
+  <p class="version-note">How many people, research entries and events AtlasLatino listed after each update to the site.</p>
+
+  {#
+    One step along the chart is one version: a day on which content was
+    added to the site. Read from git at build time, and laid out in
+    percentages, by src/_lib/versions.js. The chart keeps its size however
+    many versions there are. Without JavaScript only the hover readout is
+    missing; the same numbers are in the table below it.
+  #}
+  <div class="version-chart" data-version-chart>
+    <div class="version-plot" data-plot tabindex="0" role="img"
+         aria-label="Line chart of how many people, research entries and events AtlasLatino listed after each update to the site. The numbers are in the table below.">
+      {% for tick in stats.versionChart.ticks %}
+        <span class="version-tick" style="top: {{ tick.y }}%"><span>{{ tick.value }}</span></span>
+      {% endfor %}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {% for line in stats.versionChart.lines %}
+          <polyline class="version-line version-line--{{ line.name }}" points="{{ line.points }}"/>
+        {% endfor %}
+      </svg>
+      {% for line in stats.versionChart.lines %}
+        <span class="version-dot version-line--{{ line.name }}" style="left: 100%; top: {{ line.endY }}%"></span>
+        <span class="version-end" style="top: {{ line.labelY }}%"><strong>{{ line.total }}</strong> {{ line.label }}</span>
+      {% endfor %}
+      <div class="version-cursor" data-cursor hidden></div>
+      <div class="version-tip" data-tip hidden></div>
+    </div>
+    <div class="version-dates" aria-hidden="true">
+      {% for date in stats.versionChart.dates %}
+        <span style="left: {{ date.x }}%">{{ date.label }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <details class="version-data">
+    <summary>Show as table</summary>
+    <div class="version-scroll" tabindex="0">
+      <table class="version-table">
+        <thead>
+          <tr>
+            <th scope="col">Site update</th>
+            {% for line in stats.versionChart.lines %}
+              <th scope="col">{{ line.label }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for version in stats.versionChart.versions %}
+            <tr data-x="{{ version.x }}">
+              <th scope="row">{{ version.date | readableDate }}</th>
+              {% for count in version.counts %}
+                <td data-y="{{ count.y }}">{{ count.total }} <span>{% if count.change >= 0 %}+{% endif %}{{ count.change }}</span></td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  {# Hover, touch and arrow-key readout. It reads the table above, so the
+     numbers exist once in the page. #}
+  <script>
+  (function () {
+    var chart = document.querySelector("[data-version-chart]");
+    var rows = [].slice.call(document.querySelectorAll(".version-table tbody tr"));
+    if (!chart || !rows.length) return;
+    var plot = chart.querySelector("[data-plot]");
+    var cursor = chart.querySelector("[data-cursor]");
+    var tip = chart.querySelector("[data-tip]");
+    var names = [].slice.call(document.querySelectorAll(".version-table thead th")).slice(1);
+    var keys = [].slice.call(chart.querySelectorAll("polyline"));
+    var current = rows.length - 1;
+
+    function add(parent, tag, className, text) {
+      var el = document.createElement(tag);
+      el.className = className;
+      if (text) el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    }
+
+    function show(i) {
+      current = Math.max(0, Math.min(rows.length - 1, i));
+      var row = rows[current];
+      var x = Number(row.getAttribute("data-x"));
+      cursor.textContent = "";
+      tip.textContent = "";
+      add(tip, "div", "version-tip-date", row.querySelector("th").textContent);
+      [].forEach.call(row.querySelectorAll("td"), function (cell, n) {
+        var line = keys[n].getAttribute("class").split(" ")[1];
+        add(cursor, "span", "version-dot " + line, "").style.top = cell.getAttribute("data-y") + "%";
+        var item = add(tip, "div", "version-tip-row", "");
+        add(item, "span", "version-key " + line, "");
+        add(item, "span", "", names[n].textContent);
+        add(item, "strong", "", cell.firstChild.textContent.trim());
+        add(item, "span", "version-tip-change", cell.querySelector("span").textContent);
+      });
+      cursor.style.left = x + "%";
+      tip.style.left = x + "%";
+      tip.classList.toggle("is-left", x > 50);
+      cursor.hidden = tip.hidden = false;
+    }
+    function hide() { cursor.hidden = tip.hidden = true; }
+
+    function track(e) {
+      var box = plot.getBoundingClientRect();
+      show(Math.round(((e.clientX - box.left) / box.width) * (rows.length - 1)));
+    }
+    plot.addEventListener("pointermove", track);
+    plot.addEventListener("pointerdown", track);
+    plot.addEventListener("pointerleave", hide);
+    plot.addEventListener("focus", function () { show(current); });
+    plot.addEventListener("blur", hide);
+    plot.addEventListener("keydown", function (e) {
+      var to = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: rows.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      show(to);
+    });
+  })();
+  </script>
+{% endif %}

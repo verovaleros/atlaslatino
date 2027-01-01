@@ -11,6 +11,7 @@ import peopleData from "./people.js";
 import researchData from "./research.js";
 import eventsData from "./events.js";
 import { FIELDS } from "./fields.js";
+import { chartVersions, loadVersions } from "../_lib/versions.js";
 
 export default function () {
   const people = peopleData();
@@ -34,5 +35,6 @@ export default function () {
     countriesCount: countries.size,
     fieldCounts,
     maxFieldCount,
+    versionChart: chartVersions(loadVersions()),
   };
 }
