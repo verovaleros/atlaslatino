@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history: the /stats/ timeline is read from git at build time.
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
