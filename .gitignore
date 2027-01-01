@@ -2,3 +2,6 @@ node_modules/
 _site/
 .DS_Store
 .cache/
+
+# Internal research notes
+docs/research/
