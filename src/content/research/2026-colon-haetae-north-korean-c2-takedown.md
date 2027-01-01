@@ -18,4 +18,4 @@ In this first release, we will walk through real-world cases where Haetae was us
 
 We will also release a safe emulator of both malware C2 servers, allowing researchers and newcomers to experiment with Haetae in realistic, controlled environments without risk.
 
-This is a highly technical talk but can be enjoyed by both beginners and seasoned threat hunters alike.
+This is a highly technical talk but can be enjoyed by both beginners and seasoned threat hunters.

@@ -11,3 +11,7 @@ links:
     url: https://lavillahacker.com/team/ashley-hiram/
 ---
 Practicaremos algunas técnicas modernas que utilizamos en equipos globales de Respuesta a Incidentes para procesar y analizar evidencias digitales durante ataques cibernéticos, y responder con conclusiones acertadas en un lapso muy corto.
+
+Este taller está dirigido para quienes desconocen cómo empezar su carrera en DFIR o buscan afinar sus técnicas de investigación.
+
+Habrá un pequeño CTF de un incidente de Ransomware con regalos para los ganadores.

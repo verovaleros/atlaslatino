@@ -14,9 +14,9 @@ links:
   - label: Telemetry Bypass (write-up)
     url: https://h0km4.com/posts/telemetria-bypass/
 ---
-ATMs in the end are a computer with windows.
+ATMs in the end are a computer with windows
 
-I will talk about EDRs and how parent-child process inheritance works.
+I will talk about EDRs and how parent-child process inheritance works
 
 The Windows boot process, known as the boot process, is divided into several phases as we have already seen: PreBoot (initialization of BIOS/UEFI firmware and POST), Boot Manager (loading of bootmgr or bootmgfw.efi), OS Loader (execution of winload.exe to load the kernel), and Kernel Initialization (loading of ntoskrnl.exe and hal.dll, initialization of drivers and services). Finally, winlogon.exe is started to present the user interface. This process enables the transition from a powered-off state to a functional operating system through a hierarchical and verified sequence.
 
@@ -25,3 +25,9 @@ Regarding kernel-based EDRs (Endpoint Detection and Response), they operate in k
 EDRs are typically located in the kernel, but as mentioned, some also operate at the UEFI level. If we recall how Windows works, beneath UEFI lies SMM (System Management Mode), making this an even more complex layer to analyze and operate within.
 
 This talk is intended for individuals interested not only in ATMs and simple cash dispensing, but in going beyond that—focusing on deeper analysis and the full experience gained when confronting these systems.
+
+More information about the attack and the theory behind it:
+
+https://h0km4.com/posts/DMA-Introduction/
+
+https://h0km4.com/posts/telemetria-bypass/

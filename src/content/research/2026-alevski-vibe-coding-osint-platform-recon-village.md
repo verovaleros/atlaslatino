@@ -43,9 +43,13 @@ The workshop is based on the open-source project: https://github.com/Alevsk/resp
 ## `Part 1 — Introduction to Vibe Coding (20 min)`
 
 - `What vibe coding actually means`
+
 - `Mental models for collaborating with AI`
+
 - `Selecting the right AI model for the task`
+
 - `Understanding agentic coding workflows`
+
 - `Common mistakes and misconceptions`
 
 ---
@@ -53,9 +57,13 @@ The workshop is based on the open-source project: https://github.com/Alevsk/resp
 ## `Part 2 — Prompt Engineering for Software Development (25 min)`
 
 - `Structuring prompts that produce maintainable code`
+
 - `Breaking large systems into incremental tasks`
+
 - `Designing software through conversation`
+
 - `Iterating instead of regenerating`
+
 - `Knowing when to intervene manually`
 
 ---
@@ -65,12 +73,19 @@ The workshop is based on the open-source project: https://github.com/Alevsk/resp
 `Participants will build the platform together while learning how to:`
 
 - `Generate a modern frontend`
+
 - `Create a real-time 3D globe visualization`
+
 - `Integrate multiple public OSINT APIs`
+
 - `Display flights, satellites, earthquakes, ships, and additional intelligence feeds`
+
 - `Build reusable UI components with AI`
+
 - `Debug AI-generated code`
+
 - `Refactor and improve generated implementations`
+
 - `Continue extending the application using AI as a development partner`
 
 ---
@@ -78,9 +93,15 @@ The workshop is based on the open-source project: https://github.com/Alevsk/resp
 ## `Part 4 — Lessons Learned & Advanced Techniques (20 min)`
 
 - `What AI does well`
+
 - `Where AI still struggles`
+
 - `Managing technical debt`
+
 - `Building larger projects with AI`
+
 - `Cost optimization strategies`
+
 - `Recommended workflows and tooling`
+
 - `Future directions for AI-assisted engineering`

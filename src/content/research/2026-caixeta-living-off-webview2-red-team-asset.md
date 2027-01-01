@@ -1,5 +1,5 @@
 ---
-title: "Living Off WebView2: Turning Microsoft's Browser into a Red Team Asset"
+title: "Living Off WebView2: Turning Microsoft’s Browser into a Red Team Asset"
 date: "2026-08-09"
 people:
   - br-murilo-caixeta

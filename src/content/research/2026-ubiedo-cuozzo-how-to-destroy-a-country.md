@@ -1,5 +1,5 @@
 ---
-title: How to destroy a country
+title: "How to destroy a country"
 date: "2026-08-08"
 people:
   - ar-lisandro-ubiedo
