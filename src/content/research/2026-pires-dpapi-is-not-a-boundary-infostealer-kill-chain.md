@@ -14,12 +14,17 @@ Complete infostealer kill chain hands-on, executed against Windows 11 21H2 on de
 
 OUTLINE
 
-- Stage 1: generate HTA payload, deliver via Python HTTP server, open Meterpreter session
-- Stage 2: extract Chrome and Edge credentials via post module, inspect DPAPI-encrypted loot
-- Stage 3: migrate to explorer.exe, start keyscan, capture live keystrokes
-- Stage 4: UAC bypass via fodhelper registry hijack, elevate to SYSTEM via Named Pipe Impersonation
-- Stage 5: load Kiwi, dump NTLM hashes, SAM, LSA secrets, extract DPAPI_SYSTEM key, decrypt browser loot
-- Detection debrief: Sysmon Event ID 1 process tree and PowerShell Script Block log review per stage
+Stage 1: generate HTA payload, deliver via Python HTTP server, open Meterpreter session
+
+Stage 2: extract Chrome and Edge credentials via post module, inspect DPAPI-encrypted loot
+
+Stage 3: migrate to explorer.exe, start keyscan, capture live keystrokes
+
+Stage 4: UAC bypass via fodhelper registry hijack, elevate to SYSTEM via Named Pipe Impersonation
+
+Stage 5: load Kiwi, dump NTLM hashes, SAM, LSA secrets, extract DPAPI_SYSTEM key, decrypt browser loot
+
+Detection debrief: Sysmon Event ID 1 process tree and PowerShell Script Block log review per stage
 
 TAKEAWAYS
 

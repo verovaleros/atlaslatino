@@ -13,4 +13,6 @@ links:
   - label: Speaker page (Horacio Bazán)
     url: https://lavillahacker.com/team/horacio-bazan/
 ---
-Tres insólitos incidentes de ciberseguridad fueron resueltos por dos investigadores en Incidentes de Ciberseguridad con ayuda de múltiples técnicas de "sniper-forensics" y una "Rosa Blanca" les confirmó sus sospechas iniciales y los llevó a encontrar la verdad. Se abordará el análisis detallado de las diferentes fuentes de información (bitácoras, artefactos y contexto).
+Tres insólitos incidentes de ciberseguridad fueron resueltos por dos investigadores en Incidentes de Ciberseguridad con ayuda de múltiples técnicas de “sniper-forensics” y una “Rosa Blanca” les confirmó sus sospechas iniciales y los llevó a encontrar la verdad.
+
+Se abordará el análisis detallado de las diferentes fuentes de información (bitácoras, artefactos y contexto).
