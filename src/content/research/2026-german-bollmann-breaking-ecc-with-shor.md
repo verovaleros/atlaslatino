@@ -10,4 +10,4 @@ links:
   - label: "View official schedule"
     url: https://ekoparty.org/schedule-miami-2026/
 ---
-Demostrar la viabilidad de utilizar el algoritmo Shor para romper la Criptografía de Curva Elíptica (ECC)
+Demostrar la viabilidad de utilizar el algoritmo Shor para romper la Criptografía de Curva Elíptica (ECC [original was incomplete]
