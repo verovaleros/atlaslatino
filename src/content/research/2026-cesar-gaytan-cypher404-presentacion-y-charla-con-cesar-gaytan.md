@@ -11,4 +11,5 @@ links:
     url: https://ekoparty.org/schedule-miami-2026/
 ---
 César Gaytán va a estar presentando su primer novela, cypher404.
+
 Un mundo con delitos cibernéticos, mucha adrenalina y técnicas de hacking 100% reales.
