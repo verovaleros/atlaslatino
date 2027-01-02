@@ -17,6 +17,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+  {# Lets feed readers find the RSS feeds from any page's address. #}
+  {% for rss in feeds %}
+  <link rel="alternate" type="application/rss+xml" title="{{ rss.title }}" href="{{ rss.path | url }}">
+  {% endfor %}
 </head>
 <body>
   <div class="shell">
@@ -74,6 +78,12 @@
     <footer class="site">
       <div class="footer-body">
         <span class="footer-tagline">Latin American research, made visible. Not a ranking.</span>
+        {% if feeds.length %}
+        <p class="footer-feeds">
+          RSS:
+          {% for rss in feeds %}<a href="{{ rss.path | url }}">{{ rss.label }}</a>{% if not loop.last %}<span class="sep">&middot;</span>{% endif %}{% endfor %}
+        </p>
+        {% endif %}
       </div>
     </footer>
   </div>
