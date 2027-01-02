@@ -1,0 +1,35 @@
+name: Auto Tag
+
+# Tags every merge to main with the next minor version: v0.62.0, v0.63.0, ...
+# Numbering started at v0.61.0, when main had 61 commits.
+# To choose another step, put #major, #patch or #none in a commit message.
+
+on:
+  push:
+    branches:
+      - main
+
+# Creating a tag needs write access; this repository's default is read-only.
+permissions:
+  contents: write
+
+# One at a time, so two quick merges don't both claim the same version.
+concurrency:
+  group: autotag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history and tags: the next version is worked out from them.
+          fetch-depth: 0
+
+      - name: Create the next version tag
+        uses: anothrNick/github-tag-action@1.36.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WITH_V: true
