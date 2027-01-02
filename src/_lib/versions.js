@@ -19,7 +19,7 @@ import { execFileSync } from "node:child_process";
 const COLLECTIONS = ["people", "research", "events"];
 const CONTENT_FILE = /^src\/content\/(people|research|events)\/[^/]+\.md$/;
 
-function git(...args) {
+export function git(...args) {
   return execFileSync("git", args, {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
